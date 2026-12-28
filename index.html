@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#FFE08A">
 <title>7일 다이어리</title>
 <meta property="og:title" content="7일 다이어리">
-<meta property="og:description" content="아이 일로 챙긴 일이 생기면 1분만 적어 주세요.">
+<meta property="og:description" content="일하면서 아이 챙기는 하루, 어떤 일이 있었는지 들려주세요.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;500;700&display=swap">
 <style>
@@ -57,7 +57,8 @@ textarea:focus,input:focus{outline:0;border-color:var(--ink)}
 ::placeholder{color:#6F7B74;opacity:1}
 .tip{color:var(--soft);font-size:14px;margin-top:10px}
 .foot{margin-top:auto;padding-top:24px}
-.ask{display:block;font:700 22px/1.3 'Gowun Dodum','Noto Sans KR',sans-serif}.gap{margin-top:20px}
+.why{background:#F3F7EC;border-radius:18px;padding:16px 20px;margin-top:24px;font-size:15px}.why h2{font-size:18px;margin-bottom:4px}.main>.why:first-child{margin:0 0 26px}
+.ask{display:block;font:700 22px/1.3 'Gowun Dodum','Noto Sans KR',sans-serif}.gap{margin-top:16px}.join .garden{margin-top:-52px}.join .hero{padding-top:24px}.join .main{padding-top:18px}.join .main>.why:first-child{margin-bottom:18px;padding-block:12px}
 .big:disabled{background:#E6E8E4;color:#69756E;cursor:default}
 .skip{display:block;width:100%;min-height:48px;color:var(--soft);text-decoration:underline}
 .done{min-height:100%;background:var(--butter);display:flex;flex-direction:column;justify-content:center;text-align:center;padding-block:32px}
@@ -172,6 +173,8 @@ function put(r) {
   r.rev++; keep();
 }
 
+const why = () => h('section', { class: 'why' }, h('h2', {}, '왜 여쭤보나요?'),
+  h('p', {}, '일하는 중에도 학교 알림, 학원 일정, 아픈 아이까지 챙겨야 할 때가 있죠. 이런 일이 언제, 얼마나 생기는지 알아보고 워킹맘의 부담을 덜어 주는 서비스를 만들려고 해요.'));
 function home() {
   const now = today(), over = now > DAYS, answered = db.list.some((r) => r.day === now), n = unsent();
   const recs = db.list.filter((r) => r.kind === '기록').slice().reverse();
@@ -180,8 +183,8 @@ function home() {
     : n ? h('p', { class: 'warn' }, `아직 보내지 못한 기록이 ${n}건 있어요. `, h('button', { onclick: async (e) => { e.target.disabled = true; e.target.textContent = '보내는 중'; await flush(); home(); } }, '다시 보내기')) : null;
   show(h('div', {},
     h('header', { class: 'hero' }, h('div', { class: 'w' },
-      h('h1', {}, over ? '7일 동안 고맙습니다' : '아이 일로 챙긴 일이 있었나요?'),
-      h('p', {}, over ? '적어 주신 이야기는 인터뷰 때 함께 볼게요.' : `${db.nick ? db.nick + '님, ' : ''}${now}일째예요. 일이 생길 때마다 1분만 적어 주세요.`),
+      h('h1', {}, over ? '7일 동안 고맙습니다' : '오늘 아이 일로 신경\u00A0쓴\u00A0일이 있었나요?'),
+      h('p', {}, over ? '적어 주신 이야기는 인터뷰 때 함께 볼게요.' : `${db.nick ? db.nick + '님, ' : ''}${now}일째예요. 학원 시간 변경, 준비물, 병원 예약처럼 작은 일도 좋아요.`),
       garden())),
     h('div', { class: 'w main' }, warn,
       h('button', { class: 'big', id: 'write', onclick: () => { if (!db.draft) db.draft = { r: { kind: '기록', when: '방금' }, i: 0, t: Date.now() }; step(db.draft.r, db.draft.i); } }, db.draft ? '쓰던 기록 이어 쓰기' : over ? '빠뜨린 일 기록하기' : '기록하기'),
@@ -189,6 +192,7 @@ function home() {
       recs.length ? h('section', { class: 'list' }, h('h2', {}, `내 기록 ${recs.length}건`),
         recs.map((r) => h('button', { class: 'item', onclick: () => detail(r) },
           h('span', {}, h('b', {}, r.what), h('small', {}, `${r.day}일째 · ${r.route} · ${r.doing}`)), r.time === '미해결' && h('em', {}, '미해결')))) : null,
+      why(),
       h('p', { class: 'note' }, '적어 주신 내용은 조사 담당자에게 전달돼요. 아이 이름이나 학교 이름은 적지 않아도 괜찮아요.'))));
 }
 
@@ -261,11 +265,11 @@ function join() {
   const btn = h('button', { class: 'big', id: 'join', onclick: go }, '시작하기');
   const inp = h('input', { id: 'nick', maxlength: 12, autocomplete: 'off', placeholder: '예: 봄이맘', 'aria-describedby': 'nt', onkeydown: (e) => { if (e.key === 'Enter' && !e.isComposing) go(); }, oninput: () => { btn.disabled = !cleanNick(inp.value); } });
   btn.disabled = true;
-  show(h('div', {},
-    h('header', { class: 'hero' }, h('div', { class: 'w' }, h('h1', {}, '7일 다이어리'),
-      h('p', {}, '7일 동안, 아이 일로 챙긴 일이 생길 때마다 1분만 적어 주세요.'), garden())),
-    h('div', { class: 'w main' }, h('label', { for: 'nick', class: 'ask' }, '어떻게 불러드릴까요?'), inp,
-      h('p', { class: 'tip', id: 'nt' }, '실명 대신 별명을 적어 주세요. 한글, 영어, 숫자로 12자까지 쓸 수 있어요.'), h('div', { class: 'gap' }, btn),
+  show(h('div', { class: 'join' },
+    h('header', { class: 'hero' }, h('div', { class: 'w' }, h('h1', {}, '일하면서 아이 챙기는 하루를 들려주세요'),
+      h('p', {}, '7일 동안 아이 일로 신경 쓸 일이 생기면, 그때그때 1분만 적어 주세요.'), garden())),
+    h('div', { class: 'w main' }, why(), h('label', { for: 'nick', class: 'ask' }, '어떻게 불러드릴까요?'), inp,
+      h('p', { class: 'tip', id: 'nt' }, '실명 대신 별명을 12자 안으로 적어 주세요.'), h('div', { class: 'gap' }, btn),
       h('p', { class: 'note' }, '적어 주신 내용은 조사 담당자에게 전달돼요. 기록은 이 휴대폰에서 이어지니 7일 동안 같은 방법으로 열어 주세요.'))));
 }
 function start() {
