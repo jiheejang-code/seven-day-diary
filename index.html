@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFE08A">
+<title>7일 다이어리</title>
+<meta property="og:title" content="7일 다이어리">
+<meta property="og:description" content="아이 일로 챙긴 일이 생기면 1분만 적어 주세요.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light;--butter:#FFE08A;--tomato:#D63B22;--ink:#23342B;--soft:#5B6A61;--leaf:#2F8555;--line:#E3E6DF;--blush:#FFF0EC}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
+h1,h2{font-family:'Gowun Dodum','Noto Sans KR',sans-serif;font-weight:700;line-height:1.3;margin:0;text-wrap:balance}
+h1{font-size:30px}h2{font-size:27px}h1:focus,h2:focus{outline:0}
+p{margin:0}
+button,textarea,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.w{width:100%;max-width:520px;margin:0 auto;padding-inline:20px}
+.hero{background:var(--butter);overflow:hidden;padding-top:28px}
+.hero p{margin-top:6px}
+.garden{display:block;width:100%;height:auto;overflow:visible;margin-top:4px}
+.garden text{font:500 13px 'Noto Sans KR',sans-serif;fill:#fff;text-anchor:middle}
+.main{padding-block:24px 48px}
+.big,.next{display:block;width:100%;min-height:58px;border-radius:18px;background:var(--tomato);color:#fff;font-weight:700;font-size:18px;padding:12px}
+.big:active,.next:active{background:#B52F19}
+.sub{display:block;width:100%;min-height:52px;margin-top:10px;border-radius:18px;border:1.5px solid #B9C2BB;font-weight:500}
+.next:disabled{background:#E6E8E4;color:#69756E;cursor:default}
+.note{color:var(--soft);font-size:14px;margin-top:22px}
+.list{list-style:none;margin:28px 0 0;padding:0}
+.list h2{font-size:20px;margin-bottom:6px}
+.item{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:14px 0;border-bottom:1px solid var(--line)}
+.item span{flex:1}.item b{display:block;font-weight:500}.item small{color:var(--soft);font-size:14px}
+.item em{font-style:normal;font-size:14px;color:var(--tomato);flex:none}
+.warn{background:var(--blush);border-radius:14px;padding:12px 16px;margin-bottom:16px;font-size:15px}
+.warn button{font-weight:700;text-decoration:underline;min-height:44px;padding:0 4px}
+.step{min-height:100%;display:flex;flex-direction:column;padding-block:8px 20px}
+.top{display:flex;align-items:center;gap:6px;margin-inline:-12px}
+.top button{width:48px;height:48px;display:grid;place-items:center;border-radius:50%}
+.bar{flex:1;display:flex;gap:5px}.bar i{flex:1;height:6px;border-radius:3px;background:#EAECE7}.bar i.on{background:var(--leaf)}
+.step h2{margin:20px 0 20px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;justify-content:space-between;min-height:58px;padding:10px 20px;border-radius:18px;background:#F5F6F2;border:2px solid transparent;font-size:17px;text-align:left}
+.opt[aria-pressed=true]{background:var(--butter);border-color:var(--ink);font-weight:700}
+.when{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.when .opt{min-height:46px;padding:6px 16px;font-size:15px;border-radius:23px}
+.lab{margin-top:22px;color:var(--soft);font-size:15px}
+textarea,input{display:block;width:100%;border:2px solid #B9C2BB;border-radius:18px;padding:16px;font-size:17px;background:#fff}
+textarea{min-height:132px;resize:none}
+input{margin-top:10px;min-height:56px}
+textarea:focus,input:focus{outline:0;border-color:var(--ink)}
+::placeholder{color:#6F7B74;opacity:1}
+.tip{color:var(--soft);font-size:14px;margin-top:10px}
+.foot{margin-top:auto;padding-top:24px}
+.skip{display:block;width:100%;min-height:48px;color:var(--soft);text-decoration:underline}
+.done{min-height:100%;background:var(--butter);display:flex;flex-direction:column;justify-content:center;text-align:center;padding-block:32px}
+.done svg{width:170px;height:240px;margin:0 auto 12px;display:block;transform-origin:50% 100%;animation:grow .7s cubic-bezier(.2,1.3,.4,1)}
+.done p{margin:8px 0 28px}
+@keyframes grow{from{transform:scale(.3)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.qa{width:100%;text-align:left;padding:14px 0;border-bottom:1px solid var(--line);display:block}
+.qa small{display:flex;justify-content:space-between;gap:12px;color:var(--soft);font-size:14px}.qa u{flex:none}
+.qa b{font-weight:500;white-space:pre-wrap}
+#app{height:100%}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<noscript>이 페이지는 자바스크립트를 켜야 볼 수 있어요.</noscript>
+<script>
+/* 구글 설문 연결. 비어 있으면 미리보기로만 동작하고 시트로 보내지 않습니다. */
+const FORM = { url: 'https://docs.google.com/forms/d/e/1FAIpQLSfEtaQ-aOjLk0k0T3X2rboDF9U3XSbtp4Kac4pNT14LuC--DQ/formResponse', entry: 'entry.188984268' };
+</script>
+<script>
+{
+const PEOPLE = ['1', '2', '3', '4', 'test'], DAYS = 7, SEP = '\u241F';
+const Q = [
+  { k: 'what', t: '아이와 관련해 어떤 일이 발생했나요?', s: '발생한 일', ph: '예: 학원 보강 일정 변경', max: 300 },
+  { k: 'route', t: '어떤 경로로 알게 되었나요?', o: ['학교 앱', '카카오톡', '문자', '기타'], ph: '예: 전화, 아이가 말해줌' },
+  { k: 'doing', t: '당시 무엇을 하고 있었나요?', o: ['업무 중', '회의 중', '출퇴근 중', '개인 시간', '기타'], ph: '예: 집안일, 자는 중' },
+  { k: 'how', t: '어떻게 처리했나요?', ph: '예: 기존 일정 확인 후 학원과 연락', max: 600, skip: 1 },
+  { k: 'time', t: '처리하는 데 얼마나 걸렸나요?', s: '처리하는 데 걸린 시간', o: ['5분 미만', '5~10분', '10~30분', '30분 이상', '미해결'] },
+  { k: 'help', t: '누군가 대신 처리해 준다면 어떤 도움을 받고 싶나요?', ph: '예: 내 업무 일정까지 확인해서 가능한 시간을 찾아주면 좋겠다', max: 600, skip: 1 }
+];
+const WHEN = ['방금', '오늘 아까', '어제'];
+const app = document.getElementById('app');
+const pid = new URLSearchParams(location.search).get('p') || (location.protocol === 'file:' ? 'test' : ''); // PC에서 파일로 열면 연습용
+const KEY = 'diary-v1-' + pid;
+const p2 = (n) => String(n).padStart(2, '0');
+const ymd = (d) => d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate());
+const hm = (d) => p2(d.getHours()) + ':' + p2(d.getMinutes());
+let db = { start: '', list: [], draft: null };
+let storeOk = true;
+try { db = Object.assign(db, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch { storeOk = false; }
+const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch { storeOk = false; } };
+const dayNo = (s) => db.start ? Math.round((Date.parse(s) - Date.parse(db.start)) / 864e5) + 1 : 1;
+const today = () => dayNo(ymd(new Date()));
+
+function h(tag, props, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (k.startsWith('on')) e[k] = v; else if (v === true) e.setAttribute(k, ''); else if (v !== false && v != null) e.setAttribute(k, v);
+  }
+  e.append(...kids.flat(Infinity).filter((x) => x != null && x !== false));
+  return e;
+}
+function show(el) {
+  app.replaceChildren(el); scrollTo(0, 0);
+  const t = app.querySelector('h1,h2'); if (t) { t.tabIndex = -1; t.focus({ preventScroll: true }); }
+}
+
+/* 그림: 답한 날마다 튤립이 한 송이씩 핀다 */
+const C = [['#E4472C', '#B93019'], ['#FF9DB0', '#E9738B'], ['#FFFFFF', '#F1DCD3'], ['#E4472C', '#B93019'], ['#FF9DB0', '#E9738B'], ['#FFFFFF', '#F1DCD3'], ['#E4472C', '#B93019']];
+function tulip(x, y, s, i, state) {
+  const [a, b] = C[i % 7], g = `<g transform="translate(${x} ${y}) scale(${s})">`;
+  const leaves = '<path d="M0 0C-4-18-20-26-22-46-8-40-1-22 0 0Z" fill="#2F8555"/><path d="M0 0C3-14 17-20 20-36 7-32 0-18 0 0Z" fill="#23693F"/>';
+  if (state === 'seed') return g + '<path d="M0 0C-2-8-10-10-12-18-4-17 0-9 0 0Z" fill="#2F8555"/><path d="M0 0C1-7 8-9 11-15 4-15 0-8 0 0Z" fill="#23693F"/></g>';
+  const stem = '<path d="M0 0C2-26-2-46 0-70" stroke="#23693F" stroke-width="4" fill="none" stroke-linecap="round"/>' + leaves;
+  if (state === 'bud') return g + stem + '<path d="M0-66C-11-70-10-88 0-98 10-88 11-70 0-66Z" fill="#8FBF6A"/><path d="M0-66C11-70 10-88 0-98 3-86 3-76 0-66Z" fill="#6DA150"/></g>';
+  return g + stem + `<path d="M0-64C-22-64-24-88-19-108-12-102-7-98 0-112 7-98 12-102 19-108 24-88 22-64 0-64Z" fill="${a}"/><path d="M0-64C22-64 24-88 19-108 13-103 10-100 7-101 12-86 9-72 0-64Z" fill="${b}"/></g>`;
+}
+function garden() {
+  const hit = new Set(db.list.map((r) => r.day)), now = today();
+  let s = '<circle cx="306" cy="34" r="22" fill="#fff" opacity=".75"/><path d="M-2000 150C-200 150 60 128 180 134S420 150 2400 146V400H-2000Z" fill="#A9CF7C"/><path d="M-2000 172H2400V400H-2000Z" fill="#2F8555"/>';
+  for (let i = 0; i < DAYS; i++) {
+    const d = i + 1, x = 26 + i * 51.3, st = hit.has(d) ? 'open' : d === now ? 'bud' : 'seed';
+    s += tulip(x, 174, 1 + (i % 3) * .08, i, st) + (d === now ? `<rect x="${x - 23}" y="181" width="46" height="24" rx="12" fill="#23342B"/>` : '') + `<text x="${x}" y="198">${d}일</text>`;
+  }
+  const e = document.createElement('div');
+  e.innerHTML = `<svg class="garden" viewBox="0 0 360 214" role="img" aria-label="7일 가운데 ${[...hit].filter((d) => d <= DAYS).length}일 답했어요">${s}</svg>`;
+  return e.firstChild;
+}
+
+/* 보내기: 못 보낸 기록은 휴대폰에 두고 다시 보낸다. 고치면 같은 ID로 한 줄 더 보낸다. */
+const clean = (v) => String(v == null ? '' : v).split(SEP).join(' ').trim();
+function pack(r) {
+  return ['v1', r.id, r.rev, pid, r.date + ' ' + r.clock, r.day, r.kind, r.when, r.what, r.route, r.routeEtc, r.doing, r.doingEtc, r.how, r.time, r.help, r.secs].map(clean).join(SEP);
+}
+let sending = null;
+function flush() {
+  if (!FORM.url) return Promise.resolve(false);
+  return sending ||= (async () => {
+    let ok = true;
+    for (const r of db.list) {
+      while (r.sent !== r.rev) {
+        const rev = r.rev, ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 12000);
+        try { await fetch(FORM.url, { method: 'POST', mode: 'no-cors', signal: ctl.signal, body: new URLSearchParams({ [FORM.entry]: pack(r) }) }); r.sent = rev; keep(); }
+        catch { ok = false; break; } finally { clearTimeout(t); }
+      }
+      if (!ok) break;
+    }
+    return ok;
+  })().finally(() => { sending = null; });
+}
+const unsent = () => FORM.url ? db.list.filter((r) => r.sent !== r.rev).length : 0;
+function put(r) {
+  if (!db.start) db.start = ymd(new Date());
+  if (!r.id) {
+    const d = new Date();
+    Object.assign(r, { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7), rev: 0, date: ymd(d), clock: hm(d) });
+    db.list.push(r);
+  }
+  r.day = Math.max(1, dayNo(r.date) - (r.when === '어제' ? 1 : 0));
+  r.rev++; keep();
+}
+
+function home() {
+  const now = today(), over = now > DAYS, answered = db.list.some((r) => r.day === now), n = unsent();
+  const recs = db.list.filter((r) => r.kind === '기록').slice().reverse();
+  const warn = !FORM.url ? h('p', { class: 'warn' }, '미리보기예요. 적은 내용은 이 기기에만 남고 전달되지 않아요.')
+    : !storeOk ? h('p', { class: 'warn' }, '이 창에서는 기록이 남지 않아요. 비공개 창이라면 일반 창에서 열어 주세요.')
+    : n ? h('p', { class: 'warn' }, `아직 보내지 못한 기록이 ${n}건 있어요. `, h('button', { onclick: async (e) => { e.target.disabled = true; e.target.textContent = '보내는 중'; await flush(); home(); } }, '다시 보내기')) : null;
+  show(h('div', {},
+    h('header', { class: 'hero' }, h('div', { class: 'w' },
+      h('h1', {}, over ? '7일 동안 고맙습니다' : '아이 일로 챙긴 일이 있었나요?'),
+      h('p', {}, over ? '적어 주신 이야기는 인터뷰 때 함께 볼게요.' : `${now}일째예요. 일이 생길 때마다 1분만 적어 주세요.`),
+      garden())),
+    h('div', { class: 'w main' }, warn,
+      h('button', { class: 'big', id: 'write', onclick: () => { if (!db.draft) db.draft = { r: { kind: '기록', when: '방금' }, i: 0, t: Date.now() }; step(db.draft.r, db.draft.i); } }, db.draft ? '쓰던 기록 이어 쓰기' : over ? '빠뜨린 일 기록하기' : '기록하기'),
+      !over && !answered && h('button', { class: 'sub', id: 'none', onclick: () => { put({ kind: '없음', secs: 0 }); done('오늘도 답해 주셔서 고마워요', '나중에 일이 생기면 그때 기록해 주세요.'); } }, '오늘은 없었어요'),
+      recs.length ? h('section', { class: 'list' }, h('h2', {}, `내 기록 ${recs.length}건`),
+        recs.map((r) => h('button', { class: 'item', onclick: () => detail(r) },
+          h('span', {}, h('b', {}, r.what), h('small', {}, `${r.day}일째 · ${r.route} · ${r.doing}`)), r.time === '미해결' && h('em', {}, '미해결')))) : null,
+      h('p', { class: 'note' }, '적어 주신 내용은 조사 담당자에게 전달돼요. 아이 이름이나 학교 이름은 적지 않아도 괜찮아요.'))));
+}
+
+const icon = (d) => { const e = document.createElement('div'); e.innerHTML = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="${d}"/></svg>`; return e.firstChild; };
+/* edit 이면 r 은 사본이고, 저장할 때 원래 기록에 합친다 */
+function step(r, i, edit) {
+  const q = Q[i], etc = q.k + 'Etc';
+  const save = () => { if (!edit) { db.draft.i = i; keep(); } };
+  const ready = () => q.o ? !!r[q.k] : !!(r[q.k] || '').trim();
+  const go = () => {
+    if (edit) { Object.assign(edit, r); put(edit); flush(); return detail(edit); }
+    if (i < Q.length - 1) { db.draft.i = i + 1; keep(); return step(r, i + 1); }
+    r.secs = Math.min(3600, Math.round((Date.now() - db.draft.t) / 1000)); db.draft = null; put(r);
+    done('기록했어요', '짧게 남겨 주셔서 고마워요. 이제 하던 일로 돌아가셔도 돼요.');
+  };
+  const next = h('button', { class: 'next', id: 'next', disabled: !ready(), onclick: () => { if (ready()) go(); } }, edit || i === Q.length - 1 ? '저장하기' : '다음');
+  const pick = (k, o, after) => h('button', { class: 'opt', 'aria-pressed': String(r[k] === o), onclick: (e) => {
+    r[k] = o; [...e.currentTarget.parentNode.children].forEach((b) => b.setAttribute('aria-pressed', String(b === e.currentTarget))); save(); after(o);
+  } }, o);
+  let body;
+  if (q.o) {
+    const inp = q.ph && h('input', { id: 'etc', maxlength: 100, placeholder: q.ph, 'aria-label': '기타 내용', hidden: r[q.k] !== '기타', oninput: (e) => { r[etc] = e.target.value; save(); }, onkeydown: (e) => { if (e.key === 'Enter' && !e.isComposing) go(); } });
+    if (inp) inp.value = r[etc] || '';
+    let moved = false;
+    body = [h('div', { class: 'opts' }, q.o.map((o) => pick(q.k, o, () => {
+      next.disabled = false;
+      if (o === '기타' && inp) { inp.hidden = false; inp.focus(); return; }
+      if (inp) { inp.hidden = true; inp.value = ''; r[etc] = ''; }
+      if (!moved) { moved = true; setTimeout(() => { if (r[q.k] === '기타' && inp) moved = false; else if (next.isConnected) go(); }, 220); }
+    }))), inp];
+  } else {
+    const ta = h('textarea', { id: 'ta', maxlength: q.max, placeholder: q.ph, 'aria-label': q.t, oninput: (e) => { r[q.k] = e.target.value; next.disabled = !ready(); save(); } });
+    ta.value = r[q.k] || '';
+    body = [ta, h('p', { class: 'tip' }, '짧게 적어도 괜찮아요. 키보드의 마이크를 누르면 말로 적을 수 있어요.'),
+      i === 0 && [h('p', { class: 'lab', id: 'wl' }, '언제 있었던 일인가요?'), h('div', { class: 'when', role: 'group', 'aria-labelledby': 'wl' }, WHEN.map((o) => pick('when', o, () => {})))]];
+  }
+  show(h('div', { class: 'w step' },
+    h('div', { class: 'top' },
+      h('button', { 'aria-label': '뒤로', id: 'back', onclick: () => edit ? detail(edit) : i ? (db.draft.i = i - 1, keep(), step(r, i - 1)) : home() }, icon('M15 5l-7 7 7 7')),
+      h('div', { class: 'bar', role: 'img', 'aria-label': edit ? '기록 고치기' : `${Q.length}개 질문 중 ${i + 1}번째` }, edit ? [] : Q.map((_, n) => h('i', { class: n <= i ? 'on' : '' }))),
+      h('button', { 'aria-label': '닫기', onclick: () => edit ? detail(edit) : home() }, icon('M6 6l12 12M18 6L6 18'))),
+    h('h2', {}, q.t), body,
+    h('div', { class: 'foot' }, next, q.skip && !edit && h('button', { class: 'skip', id: 'skip', onclick: () => { r[q.k] = ''; go(); } }, '건너뛰기'))));
+}
+
+function detail(r) {
+  const val = (q) => (r[q.k] || '아직 적지 않았어요') + (r[q.k] === '기타' && r[q.k + 'Etc'] ? ` (${r[q.k + 'Etc']})` : '');
+  show(h('div', { class: 'w step' },
+    h('div', { class: 'top' }, h('button', { 'aria-label': '뒤로', id: 'back', onclick: home }, icon('M15 5l-7 7 7 7'))),
+    h('h2', {}, '내 기록'),
+    Q.map((q, i) => h('button', { class: 'qa', onclick: () => step({ ...r }, i, r) }, h('small', {}, q.s || q.t, h('u', {}, '고치기')), h('b', {}, val(q)))),
+    h('div', { class: 'foot' }, h('button', { class: 'next', onclick: home }, '확인'))));
+}
+
+function done(title, text) {
+  const last = db.list[db.list.length - 1], art = document.createElement('div');
+  art.innerHTML = `<svg viewBox="0 0 170 240" aria-hidden="true">${tulip(85, 236, 1.95, (last.day - 1) % 7, 'open')}</svg>`;
+  const msg = h('p', { 'aria-live': 'polite' }, text);
+  show(h('div', { class: 'done' }, h('div', { class: 'w' }, art.firstChild, h('h2', {}, title), msg, h('button', { class: 'big', id: 'home', onclick: home }, '처음으로'))));
+  flush().then((ok) => { if (FORM.url && !ok) msg.textContent = '인터넷 연결이 불안정해 휴대폰에 먼저 보관했어요. 이 페이지를 다시 열면 이어서 보내요.'; });
+}
+
+if (!PEOPLE.includes(pid)) show(h('div', { class: 'done' }, h('div', { class: 'w' }, h('h2', {}, '보내드린 개인 링크로 열어 주세요'), h('p', {}, '링크가 보이지 않으면 담당자에게 알려 주세요.'))));
+else {
+  home();
+  const retry = () => { if (unsent()) flush().then((ok) => { if (ok && document.querySelector('.hero')) home(); }); };
+  retry(); addEventListener('online', retry);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) { retry(); if (document.querySelector('.hero')) home(); } });
+}
+}
+</script>
+</body>
+</html>
