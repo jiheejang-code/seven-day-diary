@@ -57,6 +57,8 @@ textarea:focus,input:focus{outline:0;border-color:var(--ink)}
 ::placeholder{color:#6F7B74;opacity:1}
 .tip{color:var(--soft);font-size:14px;margin-top:10px}
 .foot{margin-top:auto;padding-top:24px}
+.ask{display:block;font:700 22px/1.3 'Gowun Dodum','Noto Sans KR',sans-serif}.gap{margin-top:20px}
+.big:disabled{background:#E6E8E4;color:#69756E;cursor:default}
 .skip{display:block;width:100%;min-height:48px;color:var(--soft);text-decoration:underline}
 .done{min-height:100%;background:var(--butter);display:flex;flex-direction:column;justify-content:center;text-align:center;padding-block:32px}
 .done svg{width:170px;height:240px;margin:0 auto 12px;display:block;transform-origin:50% 100%;animation:grow .7s cubic-bezier(.2,1.3,.4,1)}
@@ -89,12 +91,13 @@ const Q = [
 ];
 const WHEN = ['방금', '오늘 아까', '어제'];
 const app = document.getElementById('app');
-const pid = new URLSearchParams(location.search).get('p') || (location.protocol === 'file:' ? 'test' : ''); // PC에서 파일로 열면 연습용
+const asked = new URLSearchParams(location.search).get('p') || (location.protocol === 'file:' ? 'test' : ''); // PC에서 파일로 열면 연습용
+const pid = PEOPLE.includes(asked) ? asked : ''; // 비어 있으면 공용 링크: 닉네임을 받고 휴대폰마다 번호를 붙인다
 const KEY = 'diary-v1-' + pid;
 const p2 = (n) => String(n).padStart(2, '0');
 const ymd = (d) => d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate());
 const hm = (d) => p2(d.getHours()) + ':' + p2(d.getMinutes());
-let db = { start: '', list: [], draft: null };
+let db = { start: '', list: [], draft: null, uid: '', nick: '' };
 let storeOk = true;
 try { db = Object.assign(db, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch { storeOk = false; }
 const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch { storeOk = false; } };
@@ -139,7 +142,7 @@ function garden() {
 /* 보내기: 못 보낸 기록은 휴대폰에 두고 다시 보낸다. 고치면 같은 ID로 한 줄 더 보낸다. */
 const clean = (v) => String(v == null ? '' : v).split(SEP).join(' ').trim();
 function pack(r) {
-  return ['v1', r.id, r.rev, pid, r.date + ' ' + r.clock, r.day, r.kind, r.when, r.what, r.route, r.routeEtc, r.doing, r.doingEtc, r.how, r.time, r.help, r.secs].map(clean).join(SEP);
+  return ['v2', r.id, r.rev, pid || db.uid, r.date + ' ' + r.clock, r.day, r.kind, r.when, r.what, r.route, r.routeEtc, r.doing, r.doingEtc, r.how, r.time, r.help, r.secs, db.nick].map(clean).join(SEP);
 }
 let sending = null;
 function flush() {
@@ -178,7 +181,7 @@ function home() {
   show(h('div', {},
     h('header', { class: 'hero' }, h('div', { class: 'w' },
       h('h1', {}, over ? '7일 동안 고맙습니다' : '아이 일로 챙긴 일이 있었나요?'),
-      h('p', {}, over ? '적어 주신 이야기는 인터뷰 때 함께 볼게요.' : `${now}일째예요. 일이 생길 때마다 1분만 적어 주세요.`),
+      h('p', {}, over ? '적어 주신 이야기는 인터뷰 때 함께 볼게요.' : `${db.nick ? db.nick + '님, ' : ''}${now}일째예요. 일이 생길 때마다 1분만 적어 주세요.`),
       garden())),
     h('div', { class: 'w main' }, warn,
       h('button', { class: 'big', id: 'write', onclick: () => { if (!db.draft) db.draft = { r: { kind: '기록', when: '방금' }, i: 0, t: Date.now() }; step(db.draft.r, db.draft.i); } }, db.draft ? '쓰던 기록 이어 쓰기' : over ? '빠뜨린 일 기록하기' : '기록하기'),
@@ -248,13 +251,30 @@ function done(title, text) {
   flush().then((ok) => { if (FORM.url && !ok) msg.textContent = '인터넷 연결이 불안정해 휴대폰에 먼저 보관했어요. 이 페이지를 다시 열면 이어서 보내요.'; });
 }
 
-if (!PEOPLE.includes(pid)) show(h('div', { class: 'done' }, h('div', { class: 'w' }, h('h2', {}, '보내드린 개인 링크로 열어 주세요'), h('p', {}, '링크가 보이지 않으면 담당자에게 알려 주세요.'))));
-else {
+/* 시트 집계가 틀어지지 않게 글자와 숫자만 남긴다 */
+const cleanNick = (v) => v.normalize('NFC').replace(/[^\p{L}\p{N} ]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 12).trim();
+function join() {
+  const go = () => {
+    const n = cleanNick(inp.value); if (!n) return;
+    db.nick = n; db.uid = Array.from(crypto.getRandomValues(new Uint8Array(5)), (b) => 'abcdefghjkmnpqrstuvwxyz23456789'[b % 31]).join(''); keep(); start();
+  };
+  const btn = h('button', { class: 'big', id: 'join', onclick: go }, '시작하기');
+  const inp = h('input', { id: 'nick', maxlength: 12, autocomplete: 'off', placeholder: '예: 봄이맘', 'aria-describedby': 'nt', onkeydown: (e) => { if (e.key === 'Enter' && !e.isComposing) go(); }, oninput: () => { btn.disabled = !cleanNick(inp.value); } });
+  btn.disabled = true;
+  show(h('div', {},
+    h('header', { class: 'hero' }, h('div', { class: 'w' }, h('h1', {}, '7일 다이어리'),
+      h('p', {}, '7일 동안, 아이 일로 챙긴 일이 생길 때마다 1분만 적어 주세요.'), garden())),
+    h('div', { class: 'w main' }, h('label', { for: 'nick', class: 'ask' }, '어떻게 불러드릴까요?'), inp,
+      h('p', { class: 'tip', id: 'nt' }, '실명 대신 별명을 적어 주세요. 한글, 영어, 숫자로 12자까지 쓸 수 있어요.'), h('div', { class: 'gap' }, btn),
+      h('p', { class: 'note' }, '적어 주신 내용은 조사 담당자에게 전달돼요. 기록은 이 휴대폰에서 이어지니 7일 동안 같은 방법으로 열어 주세요.'))));
+}
+function start() {
   home();
   const retry = () => { if (unsent()) flush().then((ok) => { if (ok && document.querySelector('.hero')) home(); }); };
   retry(); addEventListener('online', retry);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) { retry(); if (document.querySelector('.hero')) home(); } });
 }
+if (pid || db.nick) start(); else join();
 }
 </script>
 </body>
